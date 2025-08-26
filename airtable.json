@@ -1,0 +1,64 @@
+{
+  "name": "Airtable New Record → Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "create",
+        "application": "",
+        "table": "",
+        "triggerOn": "create",
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Airtable Trigger",
+      "type": "n8n-nodes-base.airtableTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "credentials": {
+        "airtableApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Airtable Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "#general",
+        "text": "📌 New Airtable Record Added!\n\n*ID:* {{$json[\"id\"]}}\n*Fields:* {{$json[\"fields\"]}}"
+      },
+      "id": "2",
+      "name": "Slack Post",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [520, 300],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack Account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Airtable Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "id": "AirtableToSlackWorkflow"
+}
